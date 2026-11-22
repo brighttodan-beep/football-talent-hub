@@ -11,6 +11,16 @@
     --brand-white: #f8fafc;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 body[class~="bg-slate-950"] {
     background-color: var(--brand-night) !important;
 }
