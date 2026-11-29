@@ -139,39 +139,60 @@ header {
 }
 
 .brand-story-strip {
-    isolation: isolate;
+    width: 100%;
 }
 
 .brand-story-card {
     position: relative;
     isolation: isolate;
-    min-height: 220px;
+    display: flex;
+    min-height: 320px;
+    flex-direction: column;
+    justify-content: flex-end;
     overflow: hidden;
     color: #ffffff;
     background-color: #10233d;
     background-size: cover;
     background-position: center;
-    box-shadow: 0 12px 30px rgb(15 23 42 / 14%);
 }
 
 .brand-story-card::before {
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: linear-gradient(0deg, rgb(3 14 27 / 94%) 0%, rgb(3 14 27 / 68%) 58%, rgb(3 14 27 / 28%) 100%);
+    background: linear-gradient(0deg, rgb(3 14 27 / 94%) 0%, rgb(3 14 27 / 72%) 52%, rgb(3 14 27 / 26%) 100%);
     content: "";
 }
 
 .brand-story-discover {
-    background-image: url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80");
+    background-image: url("https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1400&q=85");
 }
 
 .brand-story-showcase {
-    background-image: url("https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=900&q=80");
+    background-image: url("https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1400&q=85");
 }
 
 .brand-story-connect {
-    background-image: url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80");
+    background-image: url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1400&q=85");
+}
+
+.site-main-backdrop {
+    position: relative;
+    isolation: isolate;
+}
+
+.site-main-backdrop::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    background-image:
+        linear-gradient(rgb(248 250 252 / 82%), rgb(248 250 252 / 88%)),
+        url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2200&q=85");
+    background-position: center, center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    content: "";
 }
 
 .brand-story-kicker {
@@ -194,6 +215,16 @@ header {
 
 .discovery-cta p {
     color: #e2e8f0;
+}
+
+@media (min-width: 640px) {
+    .brand-story-card {
+        min-height: 390px;
+    }
+
+    .brand-story-card + .brand-story-card {
+        border-left: 2px solid #ffffff;
+    }
 }
 
 .hero-accent {
