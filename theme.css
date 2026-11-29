@@ -1,14 +1,17 @@
 :root {
-    color-scheme: dark;
-    --brand-night: #07172b;
-    --brand-panel: #0d2440;
-    --brand-raised: #153252;
-    --brand-border: #294b70;
-    --brand-blue: #3b82f6;
-    --brand-blue-strong: #2563eb;
-    --brand-blue-soft: #93c5fd;
-    --brand-red: #ef4655;
-    --brand-white: #f8fafc;
+    color-scheme: light;
+    --brand-page: #f8fafc;
+    --brand-panel: #ffffff;
+    --brand-raised: #f1f5f9;
+    --brand-border: #dbe4ee;
+    --brand-ink: #0f172a;
+    --brand-blue: #2563eb;
+    --brand-blue-strong: #1d4ed8;
+    --brand-blue-soft: #1d4ed8;
+    --brand-green: #059669;
+    --brand-green-strong: #047857;
+    --brand-orange: #ea580c;
+    --brand-red: #e11d48;
 }
 
 html {
@@ -21,16 +24,18 @@ html {
     }
 }
 
-body[class~="bg-slate-950"] {
-    background-color: var(--brand-night) !important;
+body {
+    background-color: var(--brand-page);
+    color: var(--brand-ink);
+}
+
+body[class~="bg-slate-950"],
+[class~="bg-slate-950"] {
+    background-color: var(--brand-page) !important;
 }
 
 [class~="bg-slate-900"] {
     background-color: var(--brand-panel) !important;
-}
-
-[class~="bg-slate-950"] {
-    background-color: var(--brand-night) !important;
 }
 
 [class~="bg-slate-800"] {
@@ -38,7 +43,7 @@ body[class~="bg-slate-950"] {
 }
 
 [class~="bg-slate-700"] {
-    background-color: #203f63 !important;
+    background-color: #e2e8f0 !important;
 }
 
 [class~="border-slate-800"],
@@ -47,89 +52,94 @@ body[class~="bg-slate-950"] {
 }
 
 [class~="text-slate-100"] {
-    color: var(--brand-white) !important;
+    color: var(--brand-ink) !important;
 }
 
 [class~="text-slate-200"] {
-    color: #e6eef8 !important;
+    color: #1e293b !important;
 }
 
 [class~="text-slate-300"] {
-    color: #c7d5e5 !important;
+    color: #334155 !important;
 }
 
 [class~="text-slate-400"] {
-    color: #9db2ca !important;
+    color: #64748b !important;
 }
 
 [class~="text-slate-500"] {
-    color: #829ab5 !important;
+    color: #64748b !important;
 }
 
 [class~="text-emerald-400"],
 [class~="text-emerald-500"] {
-    color: var(--brand-blue-soft) !important;
+    color: var(--brand-green) !important;
 }
 
 [class~="bg-emerald-500"] {
-    background-color: var(--brand-blue) !important;
-    color: var(--brand-white) !important;
+    background-color: var(--brand-green) !important;
+    color: #ffffff !important;
 }
 
 [class~="hover:bg-emerald-600"]:hover {
-    background-color: var(--brand-blue-strong) !important;
+    background-color: var(--brand-green-strong) !important;
 }
 
 [class~="hover:text-emerald-300"]:hover {
-    color: var(--brand-white) !important;
+    color: var(--brand-green-strong) !important;
 }
 
 [class~="border-emerald-500/30"] {
-    border-color: rgb(59 130 246 / 35%) !important;
+    border-color: rgb(5 150 105 / 28%) !important;
 }
 
 [class~="border-emerald-500/20"] {
-    border-color: rgb(59 130 246 / 25%) !important;
+    border-color: rgb(5 150 105 / 20%) !important;
 }
 
 [class~="bg-emerald-500/10"] {
-    background-color: rgb(59 130 246 / 12%) !important;
+    background-color: rgb(5 150 105 / 9%) !important;
 }
 
 [class~="shadow-emerald-500/20"] {
-    --tw-shadow-color: rgb(59 130 246 / 24%) !important;
+    --tw-shadow-color: rgb(5 150 105 / 18%) !important;
 }
 
 [class~="focus:border-emerald-500"]:focus {
-    border-color: var(--brand-blue) !important;
+    border-color: var(--brand-green) !important;
 }
 
 [class~="hover:border-emerald-500/50"]:hover {
-    border-color: rgb(59 130 246 / 60%) !important;
+    border-color: rgb(5 150 105 / 55%) !important;
 }
 
 [class~="text-amber-300"] {
-    color: #ff7781 !important;
+    color: var(--brand-orange) !important;
 }
 
 header,
 footer {
-    background-color: #081a30 !important;
+    background-color: #ffffff !important;
 }
 
 header {
-    border-bottom-color: rgb(239 70 85 / 65%) !important;
+    border-bottom-color: #dbe4ee !important;
+    box-shadow: 0 4px 18px rgb(15 23 42 / 5%);
 }
 
-body > section[class~="bg-gradient-to-b"] {
+.home-hero {
+    color: #ffffff;
+    background-color: #10233d;
     background-image:
-        radial-gradient(ellipse at 78% 12%, rgb(239 70 85 / 12%), transparent 42%),
-        radial-gradient(ellipse at 18% 0%, rgb(59 130 246 / 22%), transparent 52%),
-        linear-gradient(to bottom, #102b4b, var(--brand-night)) !important;
+        linear-gradient(90deg, rgb(5 23 43 / 92%) 0%, rgb(5 23 43 / 78%) 46%, rgb(5 23 43 / 28%) 100%),
+        url("https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=2200&q=85");
+    background-position: center, center 38%;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
-#listing-terms-heading {
-    color: var(--brand-red) !important;
+.hero-accent {
+    color: #bef264;
 }
 
 button,
@@ -138,6 +148,6 @@ a {
 }
 
 ::selection {
-    color: var(--brand-white);
-    background: var(--brand-red);
+    color: #ffffff;
+    background: var(--brand-green);
 }

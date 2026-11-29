@@ -26,113 +26,146 @@
     <!-- Navigation Bar -->
     <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-2">
+            <a href="index.html" aria-label="TCS Talent Hub home" class="flex items-center space-x-2">
                 <span class="text-2xl font-black tracking-wider text-emerald-400">TCS</span>
-                <span class="text-lg font-bold text-slate-200">Talent Hub</span>
-            </div>
-            <nav class="flex items-center space-x-6">
-                <a href="index.html" class="text-emerald-400 font-medium hover:text-emerald-300">Home</a>
-                <a href="register.html" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-4 py-2 rounded-lg transition">Register Player</a>
+                <span class="hidden sm:inline text-lg font-bold text-slate-200">Talent Hub</span>
+            </a>
+            <nav aria-label="Main navigation" class="flex items-center gap-2 sm:gap-5">
+                <a href="#directory" class="text-slate-600 font-semibold hover:text-emerald-600 text-xs sm:text-sm">Find Players</a>
+                <a href="#transfer-updates" class="text-slate-600 font-semibold hover:text-emerald-600 text-xs sm:text-sm">Transfer News</a>
+                <a href="register.html" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-3 py-2 sm:px-5 rounded-lg transition text-xs sm:text-sm shadow-md">Register Player</a>
             </nav>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="bg-gradient-to-b from-slate-900 to-slate-950 py-20 px-4 text-center border-b border-slate-800">
-        <div class="max-w-4xl mx-auto">
-            <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-6">
-                Connect Elite Talent With <span class="text-emerald-400">Global Scouts</span>
-            </h1>
-            <p class="text-lg md:text-xl text-slate-400 mb-8">
-                A football player directory where athletes can showcase their profiles and scouts, clubs, and agents can explore talent by position and player details.
-            </p>
-            <div class="flex justify-center gap-4">
-                <a href="register.html" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-8 py-3 rounded-xl text-lg transition shadow-lg shadow-emerald-500/20">
-                    Get Registered Today
-                </a>
+    <section class="home-hero px-4 py-16 md:py-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl">
+                <p class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white backdrop-blur-sm">
+                    <span class="h-2 w-2 rounded-full bg-lime-300"></span>
+                    Ghanaian talent. Global opportunities.
+                </p>
+                <h1 class="mt-6 text-4xl md:text-6xl font-black tracking-tight text-white">
+                    Your talent deserves<br class="hidden sm:block">
+                    <span class="hero-accent">to be seen.</span>
+                </h1>
+                <p class="mt-5 max-w-2xl text-lg md:text-xl leading-relaxed text-white/85">
+                    Create your player profile, showcase your football journey, and get discovered by scouts, clubs, and agents.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                    <a href="register.html" class="inline-flex items-center justify-center gap-2 rounded-xl bg-lime-300 px-7 py-4 text-base font-extrabold text-slate-950 shadow-xl transition hover:bg-lime-200">
+                        Register your player profile
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="#directory" class="inline-flex items-center justify-center rounded-xl border border-white/50 bg-white/10 px-7 py-4 text-base font-bold text-white backdrop-blur-sm transition hover:bg-white/20">
+                        Explore player profiles
+                    </a>
+                </div>
+                <p class="mt-5 text-sm text-white/75">
+                    One-time listing fee: <strong class="text-white">$4</strong>. Payment handled separately.
+                    Listing does not guarantee scouting, trials, or a contract.
+                </p>
             </div>
-            <p class="text-sm text-slate-400 mt-4">
-                One-time listing fee: <span class="font-bold text-amber-300">$4</span>. Payment is handled separately.
-                A listing does not guarantee scouting, trials, or a contract.
-            </p>
         </div>
     </section>
 
-    <!-- Player Directory Section -->
+    <!-- Player Directory -->
     <main class="flex-grow max-w-7xl mx-auto px-4 py-12 w-full">
-        <section aria-labelledby="announcements-heading" class="mb-16">
-            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2 mb-6">
+        <section id="directory" aria-labelledby="directory-heading" class="scroll-mt-24">
+            <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p class="text-sm font-bold uppercase tracking-widest text-emerald-400">Ghana Premier League</p>
-                    <h2 id="announcements-heading" class="text-2xl font-bold tracking-wide mt-1">Transfer Updates</h2>
+                    <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">The next generation of football</p>
+                    <h2 id="directory-heading" class="mt-1 text-3xl font-black tracking-tight text-slate-900">Meet the Players</h2>
                 </div>
-                <p class="text-sm text-slate-400">Transfer windows and confirmed deals</p>
+                <a href="register.html" class="inline-flex items-center justify-center rounded-lg bg-orange-500 px-5 py-3 font-bold text-white shadow-md transition hover:bg-orange-600">
+                    Get your profile listed
+                </a>
+            </div>
+
+            <div class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <h3 class="text-xl font-bold tracking-wide">Featured Player Profiles</h3>
+                <span class="text-sm text-slate-500">Showing verified database entries</span>
+            </div>
+
+            <!-- FILTER & SORT CONTROLS BAR -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-8 grid grid-cols-1 md:grid-cols-3 gap-4 items-center shadow-md">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Filter by Position</label>
+                    <select id="filter-position" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 text-sm focus:outline-none focus:border-emerald-500 transition">
+                        <option value="">All Positions</option>
+                        <option value="Goalkeeper (GK)">Goalkeeper (GK)</option>
+                        <option value="Center-Back (CB)">Center-Back (CB)</option>
+                        <option value="Right-Back (RB)">Right-Back (RB)</option>
+                        <option value="Left-Back (LB)">Left-Back (LB)</option>
+                        <option value="Defensive Midfielder (CDM)">Defensive Midfielder (CDM)</option>
+                        <option value="Central Midfielder (CM)">Central Midfielder (CM)</option>
+                        <option value="Attacking Midfielder (CAM)">Attacking Midfielder (CAM)</option>
+                        <option value="Right Winger (RW)">Right Winger (RW)</option>
+                        <option value="Left Winger (LW)">Left Winger (LW)</option>
+                        <option value="Striker (ST)">Striker (ST)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Filter by Preferred Foot</label>
+                    <select id="filter-foot" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 text-sm focus:outline-none focus:border-emerald-500 transition">
+                        <option value="">All Preferred Feet</option>
+                        <option value="Left">Left Foot</option>
+                        <option value="Right">Right Foot</option>
+                        <option value="Both">Both Feet</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Sort Profiles</label>
+                    <select id="sort-select" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 text-sm focus:outline-none focus:border-emerald-500 transition">
+                        <option value="recent">Recently Verified</option>
+                        <option value="age-asc">Age: Youngest First</option>
+                        <option value="age-desc">Age: Oldest First</option>
+                        <option value="height-desc">Height: Tallest First</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="player-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamic cards load here -->
+            </div>
+
+            <div class="mt-10 rounded-2xl border border-emerald-100 bg-emerald-50 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+                <div>
+                    <h3 class="text-xl font-extrabold text-slate-900">Ready to be discovered?</h3>
+                    <p class="mt-1 text-sm text-slate-600">Build your profile and put your football experience in front of scouts.</p>
+                </div>
+                <a href="register.html" class="mt-4 inline-flex shrink-0 items-center justify-center rounded-lg bg-emerald-600 px-5 py-3 font-bold text-white transition hover:bg-emerald-700 sm:mt-0">
+                    Start your registration
+                </a>
+            </div>
+        </section>
+
+        <section id="transfer-updates" aria-labelledby="announcements-heading" class="mt-20 scroll-mt-24 border-t border-slate-200 pt-12">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2 mb-8">
+                <div>
+                    <p class="text-sm font-bold uppercase tracking-widest text-orange-600">Ghana Premier League</p>
+                    <h2 id="announcements-heading" class="text-2xl font-black tracking-wide mt-1">Transfer Updates</h2>
+                </div>
+                <p class="text-sm text-slate-500">Transfer windows and confirmed deals</p>
             </div>
             <div class="space-y-8">
                 <section aria-labelledby="transfer-windows-heading">
                     <h3 id="transfer-windows-heading" class="text-xl font-bold mb-4">Transfer Windows</h3>
                     <div id="window-announcement-list" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <p class="col-span-full text-sm text-slate-400">Loading transfer windows...</p>
+                        <p class="col-span-full text-sm text-slate-500">Loading transfer windows...</p>
                     </div>
                 </section>
                 <section aria-labelledby="completed-deals-heading">
                     <h3 id="completed-deals-heading" class="text-xl font-bold mb-4">Completed Deals</h3>
                     <div id="deal-announcement-list" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <p class="col-span-full text-sm text-slate-400">Loading completed deals...</p>
+                        <p class="col-span-full text-sm text-slate-500">Loading completed deals...</p>
                     </div>
                 </section>
             </div>
         </section>
 
-        <div class="flex justify-between items-center mb-8">
-            <h2 class="text-2xl font-bold tracking-wide">Featured Player Profiles</h2>
-            <span class="text-sm text-slate-400">Showing verified database entries</span>
-        </div>
-
-        <!-- FILTER & SORT CONTROLS BAR -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-8 grid grid-cols-1 md:grid-cols-3 gap-4 items-center shadow-md">
-            <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Filter by Position</label>
-                <select id="filter-position" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 text-sm focus:outline-none focus:border-emerald-500 transition">
-                    <option value="">All Positions</option>
-                    <option value="Goalkeeper (GK)">Goalkeeper (GK)</option>
-                    <option value="Center-Back (CB)">Center-Back (CB)</option>
-                    <option value="Right-Back (RB)">Right-Back (RB)</option>
-                    <option value="Left-Back (LB)">Left-Back (LB)</option>
-                    <option value="Defensive Midfielder (CDM)">Defensive Midfielder (CDM)</option>
-                    <option value="Central Midfielder (CM)">Central Midfielder (CM)</option>
-                    <option value="Attacking Midfielder (CAM)">Attacking Midfielder (CAM)</option>
-                    <option value="Right Winger (RW)">Right Winger (RW)</option>
-                    <option value="Left Winger (LW)">Left Winger (LW)</option>
-                    <option value="Striker (ST)">Striker (ST)</option>
-                </select>
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Filter by Preferred Foot</label>
-                <select id="filter-foot" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 text-sm focus:outline-none focus:border-emerald-500 transition">
-                    <option value="">All Preferred Feet</option>
-                    <option value="Left">Left Foot</option>
-                    <option value="Right">Right Foot</option>
-                    <option value="Both">Both Feet</option>
-                </select>
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Sort Profiles</label>
-                <select id="sort-select" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 text-sm focus:outline-none focus:border-emerald-500 transition">
-                    <option value="recent">Recently Verified</option>
-                    <option value="age-asc">Age: Youngest First</option>
-                    <option value="age-desc">Age: Oldest First</option>
-                    <option value="height-desc">Height: Tallest First</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- Grid where players will load dynamically -->
-        <div id="player-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Dynamic cards load here -->
-        </div>
-
-        <section class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-slate-800 pt-10">
+        <section class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-slate-200 pt-10">
             <div>
                 <h2 class="text-xl font-bold mb-3">Find football players by position</h2>
                 <p class="text-slate-400 leading-relaxed">
@@ -144,7 +177,7 @@
                 <p class="text-slate-400 leading-relaxed">
                     Players can submit their football background, position, nationality, and highlight video for review. An approved listing can help players present their experience to people looking for football talent.
                 </p>
-                <a href="register.html" class="inline-block mt-4 text-emerald-400 font-semibold hover:underline">Register a player profile</a>
+                <a href="register.html" class="inline-block mt-4 text-emerald-600 font-semibold hover:underline">Register a player profile</a>
             </div>
         </section>
     </main>
@@ -176,7 +209,7 @@
         </div>
     </footer>
 
-    <nav aria-label="Quick actions" class="fixed bottom-4 right-4 z-40 flex items-center gap-2">
+    <nav aria-label="Quick actions" class="fixed bottom-4 right-4 z-40 hidden items-center gap-2 md:flex">
         <a href="https://wa.me/233531919451" target="_blank" rel="noopener noreferrer" aria-label="Contact support on WhatsApp at +233 53 1919 451" class="flex items-center gap-2 rounded-xl bg-emerald-500 px-3 py-2 text-slate-950 shadow-lg transition hover:bg-emerald-600">
             <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
@@ -196,6 +229,15 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
             </svg>
         </a>
+    </nav>
+
+    <nav aria-label="Player registration" class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 shadow-[0_-8px_24px_rgba(15,23,42,0.12)] backdrop-blur md:hidden">
+        <div class="mx-auto flex max-w-lg items-center justify-between gap-3">
+            <span class="text-sm font-semibold text-slate-700">Ready to get discovered?</span>
+            <a href="register.html" class="shrink-0 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white shadow transition hover:bg-emerald-700">
+                Register Player
+            </a>
+        </div>
     </nav>
 
     <!-- Link to JavaScript application logic -->
