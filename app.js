@@ -1,6 +1,6 @@
 // Import Firebase SDKs from CDN
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp, deleteField } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
 // ==========================================
@@ -39,6 +39,7 @@ const translations = {
         lblFullname: "Full Legal Name *",
         lblEmail: "Email Address *",
         lblPhone: "WhatsApp / Phone Number *",
+        phonePrivacy: "Private: your number is visible only to the administrator, never on the public site.",
         lblNationality: "Nationality *",
         lblPosition: "Primary Position *",
         optSelectPos: "Select Position",
@@ -73,6 +74,7 @@ const translations = {
         lblFullname: "Nom Légal Complet *",
         lblEmail: "Adresse Email *",
         lblPhone: "Numéro WhatsApp / Téléphone *",
+        phonePrivacy: "Privé : votre numéro est visible uniquement par l'administrateur, jamais sur le site public.",
         lblNationality: "Nationalité *",
         lblPosition: "Poste Principal *",
         optSelectPos: "Sélectionner le Poste",
@@ -118,6 +120,7 @@ function updatePageLanguage() {
     if (document.getElementById("lbl-fullname")) document.getElementById("lbl-fullname").innerText = t.lblFullname;
     if (document.getElementById("lbl-email")) document.getElementById("lbl-email").innerText = t.lblEmail;
     if (document.getElementById("lbl-phone")) document.getElementById("lbl-phone").innerText = t.lblPhone;
+    if (document.getElementById("phone-privacy")) document.getElementById("phone-privacy").innerText = t.phonePrivacy;
     if (document.getElementById("lbl-nationality")) document.getElementById("lbl-nationality").innerText = t.lblNationality;
     if (document.getElementById("lbl-position")) document.getElementById("lbl-position").innerText = t.lblPosition;
     if (document.getElementById("opt-select-pos")) document.getElementById("opt-select-pos").innerText = t.optSelectPos;
@@ -193,10 +196,8 @@ if (registrationForm) {
         }
 
         try {
-            await addDoc(collection(db, "players"), {
+            const playerRef = await addDoc(collection(db, "players"), {
                 fullName: fullName,
-                email: email,
-                phone: phone,
                 position: position,
                 age: age,
                 preferredFoot: preferredFoot,
@@ -209,6 +210,13 @@ if (registrationForm) {
                 listingTermsAcceptedAt: serverTimestamp(),
                 status: "Pending Verification",
                 createdAt: new Date()
+            });
+
+            await addDoc(collection(db, "playerContacts"), {
+                playerId: playerRef.id,
+                phone: phone,
+                email: email,
+                createdAt: serverTimestamp()
             });
 
             registrationForm.classList.add("hidden");
@@ -396,9 +404,9 @@ function openPlayerModal(player) {
         ${videoSectionHtml}
 
         <div class="mt-8 pt-4 border-t border-slate-800 flex flex-col md:flex-row gap-3">
-            <a href="https://wa.me/${player.phone ? player.phone.replace(/[^0-9]/g, '') : ''}" target="_blank" 
+            <a href="https://wa.me/233531919451?text=${encodeURIComponent(`Hello TCS Talent Hub, I am interested in ${player.fullName}. Please verify my interest and connect me with this player.`)}" target="_blank" rel="noopener noreferrer"
                class="flex-1 text-center bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 rounded-xl transition text-sm shadow-lg shadow-emerald-500/20">
-                Contact via WhatsApp
+                Contact Admin to Verify Interest
             </a>
         </div>
     `;
@@ -840,6 +848,33 @@ async function loadAdminDashboardData() {
 
     try {
         const querySnapshot = await getDocs(collection(db, "players"));
+        const contactsSnapshot = await getDocs(collection(db, "playerContacts"));
+        const contactsByPlayerId = new Map();
+        contactsSnapshot.forEach((contactSnap) => {
+            const contact = contactSnap.data();
+            if (contact.playerId) {
+                contactsByPlayerId.set(contact.playerId, contact);
+            }
+        });
+
+        for (const docSnap of querySnapshot.docs) {
+            const player = docSnap.data();
+            const hasLegacyContact = (typeof player.phone === "string" && player.phone.trim()) || (typeof player.email === "string" && player.email.trim());
+            if (!hasLegacyContact) continue;
+            if (!contactsByPlayerId.has(docSnap.id)) {
+                await addDoc(collection(db, "playerContacts"), {
+                    playerId: docSnap.id,
+                    phone: typeof player.phone === "string" ? player.phone : "",
+                    email: typeof player.email === "string" ? player.email : "",
+                    createdAt: serverTimestamp()
+                });
+            }
+            await updateDoc(doc(db, "players", docSnap.id), {
+                phone: deleteField(),
+                email: deleteField()
+            });
+        }
+
         adminPlayerList.innerHTML = "";
         adminVerifiedList.innerHTML = "";
         let pendingCount = 0;
@@ -848,6 +883,9 @@ async function loadAdminDashboardData() {
         querySnapshot.forEach((docSnap) => {
             const player = docSnap.data();
             const playerId = docSnap.id;
+            const contact = contactsByPlayerId.get(playerId);
+            const privatePhone = contact && contact.phone ? contact.phone : "Not available";
+            const privateEmail = contact && contact.email ? contact.email : "";
 
             let thumbHtml = player.photoUrl ? `<img src="${player.photoUrl}" class="w-12 h-12 object-cover rounded-lg border border-slate-700">` : `<div class="w-12 h-12 bg-slate-900 rounded-lg border border-slate-700 flex items-center justify-center text-slate-500"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>`;
 
@@ -860,7 +898,7 @@ async function loadAdminDashboardData() {
                         ${thumbHtml}
                         <div>
                             <h3 class="font-bold text-lg text-slate-100">${player.fullName} <span class="text-emerald-400 text-sm">(${player.position} - ${player.preferredFoot} Foot)</span></h3>
-                            <p class="text-xs text-slate-400">Phone: ${player.phone} | Age: ${player.age} | Nat: ${player.nationality}</p>
+                            <p class="text-xs text-slate-400">Phone: ${privatePhone}${privateEmail ? ` | Email: ${privateEmail}` : ""} | Age: ${player.age} | Nat: ${player.nationality}</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 w-full md:w-auto">
@@ -882,7 +920,7 @@ async function loadAdminDashboardData() {
                         ${thumbHtml}
                         <div>
                             <h3 class="font-bold text-lg text-slate-100">${player.fullName} <span class="text-emerald-400 text-sm">(${player.position} - ${player.preferredFoot} Foot)</span></h3>
-                            <p class="text-xs text-slate-400">Phone: ${player.phone} | Age: ${player.age} | Nat: ${player.nationality}</p>
+                            <p class="text-xs text-slate-400">Phone: ${privatePhone}${privateEmail ? ` | Email: ${privateEmail}` : ""} | Age: ${player.age} | Nat: ${player.nationality}</p>
                         </div>
                     </div>
                     <button data-id="${playerId}" class="delete-verified-btn bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 font-semibold px-4 py-2 rounded-lg text-sm transition w-full md:w-auto">

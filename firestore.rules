@@ -7,7 +7,28 @@ service cloud.firestore {
     }
 
     match /players/{document=**} {
-      allow read, write: if true;
+      allow read: if isAdmin()
+        || (
+          resource.data.status == "Verified"
+          && !("phone" in resource.data)
+          && !("email" in resource.data)
+        );
+      allow create: if (isAdmin() || request.auth == null)
+        && !("phone" in request.resource.data)
+        && !("email" in request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    match /playerContacts/{contactId} {
+      allow create: if request.auth == null
+        && request.resource.data.keys().hasOnly(["playerId", "phone", "email", "createdAt"])
+        && request.resource.data.keys().hasAll(["playerId", "phone", "email", "createdAt"])
+        && request.resource.data.playerId is string
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() > 0
+        && request.resource.data.email is string
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
     }
 
     match /announcements/{announcementId} {
