@@ -68,8 +68,19 @@
                 </div>
                 <p class="text-sm text-slate-400">Transfer windows and confirmed deals</p>
             </div>
-            <div id="announcement-list" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <p class="col-span-full text-sm text-slate-400">Loading transfer updates...</p>
+            <div class="space-y-8">
+                <section aria-labelledby="transfer-windows-heading">
+                    <h3 id="transfer-windows-heading" class="text-xl font-bold mb-4">Transfer Windows</h3>
+                    <div id="window-announcement-list" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <p class="col-span-full text-sm text-slate-400">Loading transfer windows...</p>
+                    </div>
+                </section>
+                <section aria-labelledby="completed-deals-heading">
+                    <h3 id="completed-deals-heading" class="text-xl font-bold mb-4">Completed Deals</h3>
+                    <div id="deal-announcement-list" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <p class="col-span-full text-sm text-slate-400">Loading completed deals...</p>
+                    </div>
+                </section>
             </div>
         </section>
 

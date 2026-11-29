@@ -477,7 +477,8 @@ loadVerifiedPlayers();
 // ==========================================
 // TRANSFER ANNOUNCEMENTS (index.html / admin.html)
 // ==========================================
-const announcementList = document.getElementById("announcement-list");
+const windowAnnouncementList = document.getElementById("window-announcement-list");
+const dealAnnouncementList = document.getElementById("deal-announcement-list");
 const announcementForm = document.getElementById("announcement-form");
 const announcementType = document.getElementById("announcement-type");
 const windowFields = document.getElementById("window-fields");
@@ -519,69 +520,81 @@ function getAnnouncementCreatedAt(announcement) {
         : 0;
 }
 
-function renderAnnouncements(announcements) {
-    if (!announcementList) return;
-    announcementList.replaceChildren();
+function createAnnouncementCard(announcement) {
+    const card = document.createElement("article");
+    card.className = "bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-md";
 
+    if (announcement.type === "deal") {
+        const heading = document.createElement("h3");
+        heading.className = "text-lg font-bold text-slate-100";
+        heading.textContent = announcement.playerName || "Player";
+
+        const transfer = document.createElement("div");
+        transfer.className = "mt-3 flex items-center gap-3 text-sm";
+
+        const icon = document.createElement("div");
+        icon.className = "h-16 w-16 shrink-0 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 flex items-center justify-center";
+        icon.appendChild(createMalePlayerIcon());
+
+        const teams = document.createElement("div");
+        teams.className = "min-w-0";
+        const from = document.createElement("p");
+        from.className = "text-slate-400 truncate";
+        from.textContent = `From: ${announcement.oldTeam || "—"}`;
+        const to = document.createElement("p");
+        to.className = "text-emerald-400 font-semibold truncate";
+        to.textContent = `To: ${announcement.newTeam || "—"}`;
+        teams.append(from, to);
+        transfer.append(icon, teams);
+        card.append(heading, transfer);
+    } else {
+        const eventName = announcement.event === "closing"
+            ? "Transfer window closes"
+            : "Transfer window opens";
+        const eventHeading = document.createElement("h3");
+        eventHeading.className = "text-lg font-bold text-slate-100";
+        eventHeading.textContent = eventName;
+
+        const label = document.createElement("p");
+        label.className = "mt-2 text-sm text-slate-300";
+        label.textContent = announcement.windowLabel || "Ghana Premier League";
+
+        const date = document.createElement("p");
+        date.className = "mt-3 text-sm font-semibold text-emerald-400";
+        date.textContent = formatAnnouncementDate(announcement.eventDate);
+        card.append(eventHeading, label, date);
+    }
+
+    return card;
+}
+
+function renderAnnouncementGroup(container, announcements, emptyMessage) {
+    container.replaceChildren();
     if (announcements.length === 0) {
-        const emptyMessage = document.createElement("p");
-        emptyMessage.className = "col-span-full text-sm text-slate-400";
-        emptyMessage.textContent = "No transfer updates have been announced yet.";
-        announcementList.appendChild(emptyMessage);
+        const message = document.createElement("p");
+        message.className = "col-span-full text-sm text-slate-400";
+        message.textContent = emptyMessage;
+        container.appendChild(message);
         return;
     }
 
     announcements.forEach((announcement) => {
-        const card = document.createElement("article");
-        card.className = "bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-md";
-
-        if (announcement.type === "deal") {
-            const heading = document.createElement("h3");
-            heading.className = "text-lg font-bold text-slate-100";
-            heading.textContent = announcement.playerName || "Player";
-
-            const transfer = document.createElement("div");
-            transfer.className = "mt-3 flex items-center gap-3 text-sm";
-
-            const icon = document.createElement("div");
-            icon.className = "h-16 w-16 shrink-0 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 flex items-center justify-center";
-            icon.appendChild(createMalePlayerIcon());
-
-            const teams = document.createElement("div");
-            teams.className = "min-w-0";
-            const from = document.createElement("p");
-            from.className = "text-slate-400 truncate";
-            from.textContent = `From: ${announcement.oldTeam || "—"}`;
-            const to = document.createElement("p");
-            to.className = "text-emerald-400 font-semibold truncate";
-            to.textContent = `To: ${announcement.newTeam || "—"}`;
-            teams.append(from, to);
-            transfer.append(icon, teams);
-            card.append(heading, transfer);
-        } else {
-            const eventName = announcement.event === "closing"
-                ? "Transfer window closes"
-                : "Transfer window opens";
-            const eventHeading = document.createElement("h3");
-            eventHeading.className = "text-lg font-bold text-slate-100";
-            eventHeading.textContent = eventName;
-
-            const label = document.createElement("p");
-            label.className = "mt-2 text-sm text-slate-300";
-            label.textContent = announcement.windowLabel || "Ghana Premier League";
-
-            const date = document.createElement("p");
-            date.className = "mt-3 text-sm font-semibold text-emerald-400";
-            date.textContent = formatAnnouncementDate(announcement.eventDate);
-            card.append(eventHeading, label, date);
-        }
-
-        announcementList.appendChild(card);
+        container.appendChild(createAnnouncementCard(announcement));
     });
 }
 
+function renderAnnouncements(announcements) {
+    if (!windowAnnouncementList || !dealAnnouncementList) return;
+
+    const windows = announcements.filter((announcement) => announcement.type === "window");
+    const deals = announcements.filter((announcement) => announcement.type === "deal");
+
+    renderAnnouncementGroup(windowAnnouncementList, windows, "No transfer-window updates have been announced.");
+    renderAnnouncementGroup(dealAnnouncementList, deals, "No completed deals have been announced.");
+}
+
 async function loadAnnouncements() {
-    if (!announcementList) return;
+    if (!windowAnnouncementList || !dealAnnouncementList) return;
 
     try {
         const snapshot = await getDocs(collection(db, "announcements"));
@@ -593,7 +606,8 @@ async function loadAnnouncements() {
         renderAnnouncements(announcements);
     } catch (error) {
         console.error("Error loading transfer announcements: ", error);
-        announcementList.textContent = "Transfer updates could not be loaded. Please try again later.";
+        windowAnnouncementList.textContent = "Transfer windows could not be loaded. Please try again later.";
+        dealAnnouncementList.textContent = "Completed deals could not be loaded. Please try again later.";
     }
 }
 
