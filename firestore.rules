@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "TU0SHfXGU3UkoMM4Ukitif00F3o2";
+    }
+
+    match /players/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow create: if isAdmin() && (
+        (
+          request.resource.data.keys().hasOnly([
+            "type", "playerName", "oldTeam", "newTeam", "createdAt"
+          ])
+          && request.resource.data.keys().hasAll([
+            "type", "playerName", "oldTeam", "newTeam", "createdAt"
+          ])
+          && request.resource.data.type == "deal"
+          && request.resource.data.playerName is string
+          && request.resource.data.playerName.size() > 0
+          && request.resource.data.playerName.size() <= 100
+          && request.resource.data.oldTeam is string
+          && request.resource.data.oldTeam.size() > 0
+          && request.resource.data.oldTeam.size() <= 100
+          && request.resource.data.newTeam is string
+          && request.resource.data.newTeam.size() > 0
+          && request.resource.data.newTeam.size() <= 100
+          && request.resource.data.createdAt == request.time
+        )
+        || (
+          request.resource.data.keys().hasOnly([
+            "type", "event", "windowLabel", "eventDate", "createdAt"
+          ])
+          && request.resource.data.keys().hasAll([
+            "type", "event", "windowLabel", "eventDate", "createdAt"
+          ])
+          && request.resource.data.type == "window"
+          && request.resource.data.event in ["opening", "closing"]
+          && request.resource.data.windowLabel is string
+          && request.resource.data.windowLabel.size() > 0
+          && request.resource.data.windowLabel.size() <= 100
+          && request.resource.data.eventDate is string
+          && request.resource.data.eventDate.matches("^\\d{4}-\\d{2}-\\d{2}$")
+          && request.resource.data.createdAt == request.time
+        )
+      );
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}

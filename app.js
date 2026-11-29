@@ -1,6 +1,7 @@
 // Import Firebase SDKs from CDN
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
 // ==========================================
 // YOUR FIREBASE CONFIGURATION
@@ -17,6 +18,8 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
+const ADMIN_UID = "TU0SHfXGU3UkoMM4Ukitif00F3o2";
 
 // ==========================================
 // INTERNATIONALIZATION (i18n) DICTIONARY
@@ -745,24 +748,76 @@ const adminPlayerList = document.getElementById("admin-player-list");
 const adminVerifiedList = document.getElementById("admin-verified-list");
 
 if (loginForm) {
-    loginForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const pass = document.getElementById("admin-pass").value;
+    const loginStatus = document.getElementById("login-status");
+    const loginSubmit = loginForm.querySelector("button[type='submit']");
+    let dashboardLoaded = false;
 
-        if (pass === "admin123") {
-            loginSection.classList.add("hidden");
-            dashboardSection.classList.remove("hidden");
+    const showAdminDashboard = () => {
+        loginSection.classList.add("hidden");
+        dashboardSection.classList.remove("hidden");
+        if (!dashboardLoaded) {
+            dashboardLoaded = true;
             loadAdminDashboardData();
             loadAdminAnnouncements();
-        } else {
-            alert("Incorrect passcode. Access denied.");
+        }
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+            dashboardLoaded = false;
+            dashboardSection.classList.add("hidden");
+            loginSection.classList.remove("hidden");
+            return;
+        }
+
+        if (user.uid !== ADMIN_UID) {
+            if (loginStatus) loginStatus.textContent = "This account is not authorized to access the admin dashboard.";
+            try {
+                await signOut(auth);
+            } catch (error) {
+                console.error("Error signing out unauthorized user: ", error);
+            }
+            return;
+        }
+
+        showAdminDashboard();
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!loginStatus || !loginSubmit) return;
+        loginStatus.textContent = "Signing in...";
+        loginSubmit.disabled = true;
+
+        try {
+            const email = document.getElementById("admin-email").value.trim();
+            const password = document.getElementById("admin-password").value;
+            const credential = await signInWithEmailAndPassword(auth, email, password);
+            document.getElementById("admin-password").value = "";
+
+            if (credential.user.uid !== ADMIN_UID) {
+                await signOut(auth);
+                loginStatus.textContent = "This account is not authorized to access the admin dashboard.";
+            } else {
+                loginStatus.textContent = "";
+            }
+        } catch (error) {
+            console.error("Error signing in to admin dashboard: ", error);
+            loginStatus.textContent = error.code === "auth/operation-not-allowed"
+                ? "Email/Password sign-in is disabled. Enable it in Firebase Authentication settings."
+                : "Sign-in failed. Check your email and password, then try again.";
+        } finally {
+            loginSubmit.disabled = false;
         }
     });
 
-    logoutBtn.addEventListener("click", () => {
-        dashboardSection.classList.add("hidden");
-        loginSection.classList.remove("hidden");
-        document.getElementById("admin-pass").value = "";
+    logoutBtn.addEventListener("click", async () => {
+        try {
+            await signOut(auth);
+        } catch (error) {
+            console.error("Error locking admin dashboard: ", error);
+            alert("Could not sign out. Please try again.");
+        }
     });
 }
 
