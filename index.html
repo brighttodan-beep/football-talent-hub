@@ -60,6 +60,19 @@
 
     <!-- Player Directory Section -->
     <main class="flex-grow max-w-7xl mx-auto px-4 py-12 w-full">
+        <section aria-labelledby="announcements-heading" class="mb-16">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2 mb-6">
+                <div>
+                    <p class="text-sm font-bold uppercase tracking-widest text-emerald-400">Ghana Premier League</p>
+                    <h2 id="announcements-heading" class="text-2xl font-bold tracking-wide mt-1">Transfer Updates</h2>
+                </div>
+                <p class="text-sm text-slate-400">Transfer windows and confirmed deals</p>
+            </div>
+            <div id="announcement-list" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <p class="col-span-full text-sm text-slate-400">Loading transfer updates...</p>
+            </div>
+        </section>
+
         <div class="flex justify-between items-center mb-8">
             <h2 class="text-2xl font-bold tracking-wide">Featured Player Profiles</h2>
             <span class="text-sm text-slate-400">Showing verified database entries</span>

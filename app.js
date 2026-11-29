@@ -472,6 +472,269 @@ if (sortSelect) {
 loadVerifiedPlayers();
 
 // ==========================================
+// TRANSFER ANNOUNCEMENTS (index.html / admin.html)
+// ==========================================
+const announcementList = document.getElementById("announcement-list");
+const announcementForm = document.getElementById("announcement-form");
+const announcementType = document.getElementById("announcement-type");
+const windowFields = document.getElementById("window-fields");
+const windowEventFields = document.getElementById("window-event-fields");
+const windowEvent = document.getElementById("window-event");
+const windowLabel = document.getElementById("window-label");
+const windowDate = document.getElementById("window-date");
+const dealFields = document.getElementById("deal-fields");
+const dealPlayerName = document.getElementById("deal-player-name");
+const dealOldTeam = document.getElementById("deal-old-team");
+const dealNewTeam = document.getElementById("deal-new-team");
+const adminAnnouncementList = document.getElementById("admin-announcement-list");
+const announcementFormStatus = document.getElementById("announcement-form-status");
+const announcementSubmit = document.getElementById("announcement-submit");
+
+function formatAnnouncementDate(value) {
+    if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "";
+    const date = new Date(`${value}T00:00:00`);
+    if (Number.isNaN(date.getTime())) return "";
+    return date.toLocaleDateString("en-GH", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function createMalePlayerIcon() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "currentColor");
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("h-10", "w-10");
+
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z");
+    svg.appendChild(path);
+    return svg;
+}
+
+function getAnnouncementCreatedAt(announcement) {
+    return announcement.createdAt && announcement.createdAt.seconds
+        ? announcement.createdAt.seconds
+        : 0;
+}
+
+function renderAnnouncements(announcements) {
+    if (!announcementList) return;
+    announcementList.replaceChildren();
+
+    if (announcements.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "col-span-full text-sm text-slate-400";
+        emptyMessage.textContent = "No transfer updates have been announced yet.";
+        announcementList.appendChild(emptyMessage);
+        return;
+    }
+
+    announcements.forEach((announcement) => {
+        const card = document.createElement("article");
+        card.className = "bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-md";
+
+        if (announcement.type === "deal") {
+            const heading = document.createElement("h3");
+            heading.className = "text-lg font-bold text-slate-100";
+            heading.textContent = announcement.playerName || "Player";
+
+            const transfer = document.createElement("div");
+            transfer.className = "mt-3 flex items-center gap-3 text-sm";
+
+            const icon = document.createElement("div");
+            icon.className = "h-16 w-16 shrink-0 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 flex items-center justify-center";
+            icon.appendChild(createMalePlayerIcon());
+
+            const teams = document.createElement("div");
+            teams.className = "min-w-0";
+            const from = document.createElement("p");
+            from.className = "text-slate-400 truncate";
+            from.textContent = `From: ${announcement.oldTeam || "—"}`;
+            const to = document.createElement("p");
+            to.className = "text-emerald-400 font-semibold truncate";
+            to.textContent = `To: ${announcement.newTeam || "—"}`;
+            teams.append(from, to);
+            transfer.append(icon, teams);
+            card.append(heading, transfer);
+        } else {
+            const eventName = announcement.event === "closing"
+                ? "Transfer window closes"
+                : "Transfer window opens";
+            const eventHeading = document.createElement("h3");
+            eventHeading.className = "text-lg font-bold text-slate-100";
+            eventHeading.textContent = eventName;
+
+            const label = document.createElement("p");
+            label.className = "mt-2 text-sm text-slate-300";
+            label.textContent = announcement.windowLabel || "Ghana Premier League";
+
+            const date = document.createElement("p");
+            date.className = "mt-3 text-sm font-semibold text-emerald-400";
+            date.textContent = formatAnnouncementDate(announcement.eventDate);
+            card.append(eventHeading, label, date);
+        }
+
+        announcementList.appendChild(card);
+    });
+}
+
+async function loadAnnouncements() {
+    if (!announcementList) return;
+
+    try {
+        const snapshot = await getDocs(collection(db, "announcements"));
+        const announcements = snapshot.docs.map((docSnap) => ({
+            id: docSnap.id,
+            ...docSnap.data()
+        }));
+        announcements.sort((a, b) => getAnnouncementCreatedAt(b) - getAnnouncementCreatedAt(a));
+        renderAnnouncements(announcements);
+    } catch (error) {
+        console.error("Error loading transfer announcements: ", error);
+        announcementList.textContent = "Transfer updates could not be loaded. Please try again later.";
+    }
+}
+
+function syncAnnouncementFormFields() {
+    if (!announcementType || !windowFields || !dealFields) return;
+    const isDeal = announcementType.value === "deal";
+
+    windowFields.classList.toggle("hidden", isDeal);
+    windowEventFields.classList.toggle("hidden", isDeal);
+    dealFields.classList.toggle("hidden", !isDeal);
+    dealFields.classList.toggle("grid", isDeal);
+
+    [windowEvent, windowLabel, windowDate].forEach((input) => {
+        if (!input) return;
+        input.disabled = isDeal;
+        input.required = !isDeal;
+    });
+    [dealPlayerName, dealOldTeam, dealNewTeam].forEach((input) => {
+        if (!input) return;
+        input.disabled = !isDeal;
+        input.required = isDeal;
+    });
+}
+
+if (announcementType) {
+    announcementType.addEventListener("change", syncAnnouncementFormFields);
+    syncAnnouncementFormFields();
+}
+
+if (announcementForm) {
+    announcementForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!announcementType || !announcementSubmit || !announcementFormStatus) return;
+
+        const isDeal = announcementType.value === "deal";
+        const announcement = isDeal
+            ? {
+                type: "deal",
+                playerName: dealPlayerName.value.trim(),
+                oldTeam: dealOldTeam.value.trim(),
+                newTeam: dealNewTeam.value.trim()
+            }
+            : {
+                type: "window",
+                event: windowEvent.value,
+                windowLabel: windowLabel.value.trim(),
+                eventDate: windowDate.value
+            };
+
+        announcementSubmit.disabled = true;
+        announcementFormStatus.textContent = "Publishing update...";
+        try {
+            await addDoc(collection(db, "announcements"), {
+                ...announcement,
+                createdAt: serverTimestamp()
+            });
+            announcementForm.reset();
+            syncAnnouncementFormFields();
+            announcementFormStatus.textContent = "Update published on the public site.";
+            await loadAdminAnnouncements();
+        } catch (error) {
+            console.error("Error publishing transfer update: ", error);
+            announcementFormStatus.textContent = "The update could not be published. Please check the connection and try again.";
+        } finally {
+            announcementSubmit.disabled = false;
+        }
+    });
+}
+
+async function loadAdminAnnouncements() {
+    if (!adminAnnouncementList) return;
+
+    try {
+        const snapshot = await getDocs(collection(db, "announcements"));
+        const announcements = snapshot.docs.map((docSnap) => ({
+            id: docSnap.id,
+            ...docSnap.data()
+        }));
+        announcements.sort((a, b) => getAnnouncementCreatedAt(b) - getAnnouncementCreatedAt(a));
+        adminAnnouncementList.replaceChildren();
+
+        if (announcements.length === 0) {
+            const emptyMessage = document.createElement("p");
+            emptyMessage.className = "text-slate-400 text-sm";
+            emptyMessage.textContent = "No transfer updates have been published.";
+            adminAnnouncementList.appendChild(emptyMessage);
+            return;
+        }
+
+        announcements.forEach((announcement) => {
+            const row = document.createElement("div");
+            row.className = "bg-slate-950 border border-slate-800 p-4 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-3";
+
+            const summary = document.createElement("div");
+            const title = document.createElement("p");
+            title.className = "font-semibold text-slate-100";
+            const detail = document.createElement("p");
+            detail.className = "text-sm text-slate-400 mt-1";
+
+            if (announcement.type === "deal") {
+                title.textContent = announcement.playerName || "Player transfer";
+                detail.textContent = `${announcement.oldTeam || "—"} → ${announcement.newTeam || "—"}`;
+            } else {
+                title.textContent = announcement.event === "closing"
+                    ? "Transfer window closes"
+                    : "Transfer window opens";
+                const formattedDate = formatAnnouncementDate(announcement.eventDate);
+                detail.textContent = [announcement.windowLabel, formattedDate].filter(Boolean).join(" · ");
+            }
+            summary.append(title, detail);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete-announcement-btn bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 font-semibold px-4 py-2 rounded-lg text-sm transition w-full md:w-auto";
+            deleteButton.dataset.id = announcement.id;
+            deleteButton.textContent = "Delete update";
+            row.append(summary, deleteButton);
+            adminAnnouncementList.appendChild(row);
+        });
+
+        adminAnnouncementList.querySelectorAll(".delete-announcement-btn").forEach((button) => {
+            button.addEventListener("click", async () => {
+                const id = button.dataset.id;
+                if (!id || !confirm("Delete this transfer update from the public site?")) return;
+                button.disabled = true;
+                try {
+                    await deleteDoc(doc(db, "announcements", id));
+                    await loadAdminAnnouncements();
+                } catch (error) {
+                    console.error("Error deleting transfer update: ", error);
+                    alert("The update could not be deleted. Please try again.");
+                    button.disabled = false;
+                }
+            });
+        });
+    } catch (error) {
+        console.error("Error loading admin transfer updates: ", error);
+        adminAnnouncementList.textContent = "Published updates could not be loaded.";
+    }
+}
+
+loadAnnouncements();
+
+// ==========================================
 // 3. ADMIN DASHBOARD LOGIC (admin.html)
 // ==========================================
 const loginForm = document.getElementById("login-form");
@@ -490,6 +753,7 @@ if (loginForm) {
             loginSection.classList.add("hidden");
             dashboardSection.classList.remove("hidden");
             loadAdminDashboardData();
+            loadAdminAnnouncements();
         } else {
             alert("Incorrect passcode. Access denied.");
         }

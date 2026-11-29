@@ -56,6 +56,67 @@
                 </button>
             </div>
 
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl" aria-labelledby="announcement-management-heading">
+                <h2 id="announcement-management-heading" class="text-xl font-bold mb-2 text-slate-200">Transfer Updates</h2>
+                <p class="text-sm text-slate-400 mb-6">Publish Ghana Premier League transfer-window updates and completed deals to the public site.</p>
+                <form id="announcement-form" class="space-y-5 border-b border-slate-800 pb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="announcement-type" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Update type</label>
+                            <select id="announcement-type" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-3 text-slate-200 text-sm focus:outline-none focus:border-emerald-500">
+                                <option value="window">Transfer window</option>
+                                <option value="deal">Completed deal</option>
+                            </select>
+                        </div>
+                        <div id="window-event-fields">
+                            <label for="window-event" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Window announcement</label>
+                            <select id="window-event" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-3 text-slate-200 text-sm focus:outline-none focus:border-emerald-500">
+                                <option value="opening">Transfer window opens</option>
+                                <option value="closing">Transfer window closes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="window-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="window-label" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Window / season</label>
+                            <input id="window-label" type="text" maxlength="100" placeholder="e.g. 2026/27 season" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 text-sm focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="window-date" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Announcement date</label>
+                            <input id="window-date" type="date" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 text-sm focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <div id="deal-fields" class="hidden grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="deal-player-name" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Player name</label>
+                            <input id="deal-player-name" type="text" maxlength="100" placeholder="Player name" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 text-sm focus:outline-none focus:border-emerald-500" disabled>
+                        </div>
+                        <div>
+                            <label for="deal-old-team" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Old team</label>
+                            <input id="deal-old-team" type="text" maxlength="100" placeholder="Previous club" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 text-sm focus:outline-none focus:border-emerald-500" disabled>
+                        </div>
+                        <div>
+                            <label for="deal-new-team" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">New team</label>
+                            <input id="deal-new-team" type="text" maxlength="100" placeholder="New club" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 text-sm focus:outline-none focus:border-emerald-500" disabled>
+                        </div>
+                    </div>
+
+                    <button id="announcement-submit" type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-5 py-3 rounded-lg transition">
+                        Publish update
+                    </button>
+                    <p id="announcement-form-status" role="status" class="text-sm text-slate-400"></p>
+                </form>
+
+                <div class="pt-6">
+                    <h3 class="font-semibold text-slate-200 mb-4">Published updates</h3>
+                    <div id="admin-announcement-list" class="space-y-3">
+                        <p class="text-slate-400 text-sm">Loading published updates...</p>
+                    </div>
+                </div>
+            </section>
+
             <!-- Pending Players Container -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
                 <h2 class="text-xl font-bold mb-6 text-slate-200">Pending Registrations (Awaiting Payment Confirmation)</h2>
