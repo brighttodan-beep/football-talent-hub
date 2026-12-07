@@ -56,9 +56,9 @@ const translations = {
         submitBtn: "Submit Player Registration",
         footerCopy: "© 2026 Football Talent Hub. All rights reserved.",
         footerSupport: "Support:",
-        listingTermsHeading: "Player Profile Listing — $4 one time",
-        listingTermsCopy: "The one-time $4 fee is for submitting your profile for review and possible publication. Payment is handled separately; submitting this form does not confirm payment or guarantee approval. If approved, your listing remains active until we decide to clear the system. We will notify registered players and announce it publicly before clearing profiles. The listing does not guarantee scouting, trials, or a contract. For support or more details, contact us on WhatsApp at +233 53 1919 451.",
-        listingTermsConsent: "I have read and understand the $4 one-time listing terms above. Payment is handled separately."
+        listingTermsHeading: "Player Profile Listing — $20.00 one time",
+        listingTermsCopy: "The one-time $20.00 fee is for submitting your profile for review and possible publication. Payment is handled separately; submitting this form does not confirm payment or guarantee approval. If approved, your listing remains active until we decide to clear the system. We will notify registered players and announce it publicly before clearing profiles. The listing does not guarantee scouting, trials, or a contract. For support or more details, contact us on WhatsApp at +233 53 1919 451.",
+        listingTermsConsent: "I have read and understand the $20.00 one-time listing terms above. Payment is handled separately."
     },
     fr: {
         navHome: "Accueil",
@@ -91,9 +91,9 @@ const translations = {
         submitBtn: "Soumettre l'Enregistrement du Joueur",
         footerCopy: "© 2026 Football Talent Hub. Tous droits réservés.",
         footerSupport: "Support :",
-        listingTermsHeading: "Publication du profil du joueur — 4 $ une seule fois",
-        listingTermsCopy: "Les frais uniques de 4 $ couvrent la soumission de votre profil pour examen et une éventuelle publication. Le paiement est traité séparément ; l'envoi de ce formulaire ne confirme pas le paiement et ne garantit pas l'approbation. Si votre profil est approuvé, il restera publié jusqu'à ce que nous décidions d'effacer le système. Nous informerons les joueurs inscrits et le public avant la suppression des profils. La publication ne garantit ni repérage, ni essai, ni contrat. Pour toute assistance ou information, contactez-nous sur WhatsApp au +233 53 1919 451.",
-        listingTermsConsent: "J'ai lu et compris les conditions de publication uniques de 4 $ ci-dessus. Le paiement est traité séparément."
+        listingTermsHeading: "Publication du profil du joueur — 20,00 $ une seule fois",
+        listingTermsCopy: "Les frais uniques de 20,00 $ couvrent la soumission de votre profil pour examen et une éventuelle publication. Le paiement est traité séparément ; l'envoi de ce formulaire ne confirme pas le paiement et ne garantit pas l'approbation. Si votre profil est approuvé, il restera publié jusqu'à ce que nous décidions d'effacer le système. Nous informerons les joueurs inscrits et le public avant la suppression des profils. La publication ne garantit ni repérage, ni essai, ni contrat. Pour toute assistance ou information, contactez-nous sur WhatsApp au +233 53 1919 451.",
+        listingTermsConsent: "J'ai lu et compris les conditions de publication uniques de 20,00 $ ci-dessus. Le paiement est traité séparément."
     }
 };
 
