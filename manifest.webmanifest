@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "TCS Talent Hub",
+  "short_name": "TCS Talent Hub",
+  "description": "Discover football players and showcase your football profile.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07172b",
+  "theme_color": "#07172b",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
